@@ -1,5 +1,6 @@
 ---
-// Isotipo oficial del árbol de CCVida (5 hojas principales + 4 brotes intercalados + tronco).
+// Isotipo oficial del árbol de CCVida (5 hojas principales + 4 brotes intercalados + tronco),
+// monocromo en el verde de la marca.
 // Cada hoja brota al cargar la página desde su base en la copa y después se mece despacio.
 interface Props {
   class?: string;
@@ -69,12 +70,12 @@ const hojas = [
 ---
 
 <svg aria-hidden="true" viewBox="4 24 146 106" class:list={['arbol', clase]}>
-  <path d={TRONCO} fill="#0d1f2d"></path>
+  <path d={TRONCO}></path>
   {
     hojas.map((h) => (
       <g class="brote" style={`--origen: ${h.origen}; animation-delay: ${h.retraso}s`}>
         <g class="hoja" style={`--origen: ${h.origen}; animation-duration: ${h.duracion}s; animation-delay: ${-h.duracion * h.retraso * 4}s`}>
-          <path d={h.d} fill="#a0d062" />
+          <path d={h.d} />
         </g>
       </g>
     ))
@@ -82,6 +83,11 @@ const hojas = [
 </svg>
 
 <style>
+  /* Logo monocromo: tronco y hojas en el verde de la marca, también durante la animación. */
+  .arbol {
+    fill: var(--color-verde-hoja);
+  }
+
   .brote,
   .hoja {
     transform-box: view-box;
