@@ -3,6 +3,7 @@ import Foto from '../components/Foto.astro';
 import Base from '../layouts/Base.astro';
 import { fotos } from '../data/estaticos';
 import { contenido, parrafos } from '../lib/contenido';
+import { BARRIO } from '../lib/ubicacion';
 
 export const prerender = false;
 const { textos, nosotros } = await contenido(Astro.locals);
@@ -21,7 +22,7 @@ const COLORES_MODELO = [
 ];
 ---
 
-<Base titulo="Nosotros" descripcion="Somos una iglesia cristiana evangélica en Buenos Aires: una familia que se recibe, se acompaña y comparte la mesa." imagen={portada}>
+<Base titulo="Nosotros" descripcion={`Somos una iglesia cristiana evangélica en ${BARRIO}, CABA (Buenos Aires): una familia que se recibe, se acompaña y comparte la mesa.`} imagen={portada}>
   <section class="wrap flex flex-col gap-10 pt-14">
     <h1 class="d h1">Somos <span class="text-verde-oscuro">familia</span></h1>
     <div class="flex flex-wrap justify-between gap-6 border-t border-linea pt-6">

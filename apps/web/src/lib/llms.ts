@@ -1,13 +1,14 @@
 import type { ContenidoPublico } from '@ccvida/shared';
 // Con extensión .ts para que `node --test` lo resuelva sin Vite.
 import { fechaEvento, proximosEventos } from './eventos.ts';
+import { QUE_SOMOS } from './ubicacion.ts';
 
 const NOMBRE = 'Centro Cristiano Vida Capital';
 
 // Páginas fijas que se listan al final (sólo los títulos van escritos aquí).
 const PAGINAS: [string, string][] = [
   ['Nosotros', '/nosotros'],
-  ['Visítanos', '/visitanos'],
+  ['Visitanos', '/visitanos'],
 ];
 
 /** Texto de una sola línea, sin espacios de más. Vacío si no hay nada. */
@@ -31,8 +32,7 @@ export function armarLlmsTxt(c: ContenidoPublico, site: URL, ahora: number = Dat
 
   const lema = limpio(textos.lema);
   if (lema) bloques.push(`> ${lema}`);
-  const intro = unir([textos.bajadaInicio, textos.datosIglesia], '\n\n');
-  if (intro) bloques.push(intro);
+  bloques.push(unir([`${QUE_SOMOS}.`, textos.bajadaInicio, textos.datosIglesia], '\n\n'));
 
   const seccion = (titulo: string, lineas: string[]) => {
     if (lineas.length) bloques.push(`## ${titulo}\n\n${lineas.join('\n')}`);

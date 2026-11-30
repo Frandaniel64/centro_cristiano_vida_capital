@@ -21,7 +21,7 @@ const errorClase = 'm-0 text-sm font-semibold text-error';
   </div>
 
   <form id="form-visita" novalidate class="flex flex-col gap-[18px]" data-despedida={`Nos vemos ${reunion.toLowerCase()} en ${direccion}.`}>
-    <h2 class="d h3">Avísanos que vienes</h2>
+    <h2 class="d h3">Avisanos que venís</h2>
     <p class="muted m-0 text-sm">Los campos con * son obligatorios.</p>
 
     <div class="flex flex-col gap-1.5">
@@ -87,7 +87,7 @@ const errorClase = 'm-0 text-sm font-semibold text-error';
 
     const validar = () => {
       limpiarErrores(form);
-      if (!valorDe(form, 'nombre').trim()) mostrarError(form, 'nombre', 'Escribe tu nombre para que sepamos a quién recibir.');
+      if (!valorDe(form, 'nombre').trim()) mostrarError(form, 'nombre', 'Escribí tu nombre para que sepamos a quién recibir.');
       mostrarError(form, 'email', errorEmail(valorDe(form, 'email')));
       mostrarError(form, 'whatsapp', errorWhatsapp(valorDe(form, 'whatsapp')));
       if (!form.querySelector<HTMLInputElement>('input[name="aceptaPrivacidad"]')!.checked) {

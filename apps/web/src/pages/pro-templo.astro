@@ -9,15 +9,18 @@ import Base from '../layouts/Base.astro';
 import { fotos, proTemploDestinos, proTemploPasos } from '../data/estaticos';
 import { contenido, estadoProTemplo } from '../lib/contenido';
 import { usd } from '../lib/formato';
+import { sinAportes } from '../lib/pared';
 
 export const prerender = false;
 const { textos, campana } = await contenido(Astro.locals);
 const pt = await estadoProTemplo(campana.metaUsd);
+// Sin aportes no se muestra "USD 0 · 0%": se muestra la meta (ContadorEnVivo lo cambia en vivo).
+const vacio = sinAportes(pt.recaudadoUsd);
 ---
 
 <Base
   titulo="Pro Templo"
-  descripcion={`Estamos juntando USD ${usd(campana.metaUsd)} para alquilar nuestro primer local. Suma tu voucher y mira cómo sube la pared en tiempo real.`}
+  descripcion={`Estamos juntando USD ${usd(campana.metaUsd)} para alquilar nuestro primer local. Sumá tu voucher y mirá cómo sube la pared en tiempo real.`}
   imagen={fotos.salonVacio}
 >
   <section class="wrap flex flex-col gap-8 pt-14">
@@ -26,7 +29,7 @@ const pt = await estadoProTemplo(campana.metaUsd);
       <p class="lead muted flex-[0_1_620px]">
         Hoy nos reunimos en un teatro que podemos usar solo 3 horas los domingos. Queremos alquilar <span class="font-bold text-texto">nuestro primer local</span>: un lugar abierto toda la semana para Vida Kids, jóvenes, matrimonios y para recibirte cuando lo necesites.
       </p>
-      <p class="muted m-0 inline-flex items-center gap-2 text-sm font-bold">
+      <p class="muted m-0 inline-flex items-center gap-2 text-sm font-bold" data-pt-con-aportes hidden={vacio}>
         <span class="pulso size-2.5 rounded-full bg-verde-hoja"></span>En tiempo real · <span data-pt="personas">{pt.personas}</span> personas ya dieron
       </p>
     </div>
@@ -34,13 +37,19 @@ const pt = await estadoProTemplo(campana.metaUsd);
 
   <section id="voucher" class="wrap flex scroll-mt-6 flex-wrap gap-3 pt-10 pb-24">
     <div class="flex min-w-0 flex-[3_1_560px] flex-col gap-7 self-start rounded-[28px] border border-linea bg-panel p-[clamp(24px,4vw,48px)] lg:sticky lg:top-6">
-      <div>
+      <div data-pt-con-aportes hidden={vacio}>
         <p class="d text-[clamp(60px,9vw,136px)] leading-[.86] tracking-[-.05em] text-azul-vida tabular-nums">USD <span data-pt="recaudado">{usd(pt.recaudadoUsd)}</span></p>
         <p class="muted mt-3 mb-0 text-[17px]">de USD <span data-pt="meta">{usd(pt.metaUsd)}</span> · faltan USD <span data-pt="falta">{usd(Math.max(0, pt.metaUsd - pt.recaudadoUsd))}</span></p>
       </div>
+      <div class="flex flex-col gap-3" data-pt-sin-aportes hidden={!vacio}>
+        <p class="muted m-0 text-sm font-bold">Nuestra meta</p>
+        <p class="d text-[clamp(44px,6.5vw,100px)] leading-[.86] tracking-[-.05em] whitespace-nowrap text-azul-vida tabular-nums">USD <span data-pt="meta">{usd(pt.metaUsd)}</span></p>
+        <p class="muted m-0 text-[17px]">Cada USD <span data-pt="valor-ladrillo">{usd(pt.metaUsd / 100)}</span> levanta un ladrillo. Sumá el tuyo y ayudanos a poner el primero.</p>
+        <a href="#form-voucher" class="btn b-azul mt-2 self-start">Quiero mi voucher</a>
+      </div>
       <div>
         <Pared estado={pt} />
-        <div class="muted mt-3.5 flex justify-between gap-3 text-sm tabular-nums">
+        <div class="muted mt-3.5 flex justify-between gap-3 text-sm tabular-nums" data-pt-con-aportes hidden={vacio}>
           <span><span data-pt="ladrillos">{pt.ladrillos}</span> de 100 ladrillos · cada ladrillo, USD <span data-pt="valor-ladrillo">{usd(pt.metaUsd / 100)}</span></span>
           <span class="font-extrabold text-texto"><span data-pt="porcentaje">{pt.porcentaje}</span>%</span>
         </div>

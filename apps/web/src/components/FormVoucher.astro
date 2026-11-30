@@ -65,7 +65,7 @@ const errorClase = 'm-0 text-sm font-bold text-[#7a1a10]';
     </div>
 
     <fieldset class="m-0 flex flex-col gap-2.5 border-0 p-0">
-      <legend class="mb-2.5 p-0 text-[15px] font-bold">¿Cómo quieres aparecer en la web?</legend>
+      <legend class="mb-2.5 p-0 text-[15px] font-bold">¿Cómo querés aparecer en la web?</legend>
       <div class="flex flex-wrap gap-2">
         <label class={radioPill}><input type="radio" name="mostrarComo" value="anonimo" checked />Anónimo</label>
         <label class={radioPill}><input type="radio" name="mostrarComo" value="nombre" />Mi nombre</label>
@@ -134,9 +134,9 @@ const errorClase = 'm-0 text-sm font-bold text-[#7a1a10]';
       <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a0d062" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
     </span>
     <p class="d text-[32px] leading-[1.05]">¡Gracias! Tu voucher Nº <span data-ok="numero"></span> de USD <span data-ok="monto"></span> quedó registrado.</p>
-    <p class="m-0">Está <strong>pendiente de pago</strong>. Revisa tu email: te mandamos las instrucciones. Suma a la pared cuando tesorería lo confirme.</p>
+    <p class="m-0">Está <strong>pendiente de pago</strong>. Revisá tu email: te mandamos las instrucciones. Suma a la pared cuando tesorería lo confirme.</p>
     <p class="m-0 rounded-2xl bg-azul-noche px-5 py-4 whitespace-pre-line text-texto" data-ok="instrucciones"></p>
-    <p class="m-0 text-sm">Guarda tu número: lo vas a necesitar para pagar.</p>
+    <p class="m-0 text-sm">Guardá tu número: lo vas a necesitar para pagar.</p>
     <a data-ok="link" href="/pro-templo" class="self-start font-extrabold text-azul-noche">Ver el estado de mi voucher</a>
     <button type="button" data-otro-voucher class="min-h-11 cursor-pointer self-start border-0 bg-transparent p-0 font-extrabold text-azul-noche underline">Dar otro voucher</button>
   </div>
@@ -189,11 +189,11 @@ const errorClase = 'm-0 text-sm font-bold text-[#7a1a10]';
     const validar = () => {
       limpiarErrores(form);
       const m = monto();
-      if (!Number.isInteger(m) || m < 1) mostrarError(form, 'otroMonto', 'Elige un monto o escribe uno en dólares, sin centavos.');
+      if (!Number.isInteger(m) || m < 1) mostrarError(form, 'otroMonto', 'Elegí un monto o escribí uno en dólares, sin centavos.');
       else if (m > maximo) mostrarError(form, 'otroMonto', `El monto máximo por voucher es USD ${usd(maximo)}.`);
-      if (!valorDe(form, 'nombre').trim()) mostrarError(form, 'nombre', 'Escribe tu nombre y apellido.');
+      if (!valorDe(form, 'nombre').trim()) mostrarError(form, 'nombre', 'Escribí tu nombre y apellido.');
       if (valorDe(form, 'mostrarComo') === 'apodo' && !valorDe(form, 'apodo').trim()) {
-        mostrarError(form, 'apodo', 'Escribe cómo quieres aparecer.');
+        mostrarError(form, 'apodo', 'Escribí cómo querés aparecer.');
       }
       mostrarError(form, 'email', errorEmail(valorDe(form, 'email')));
       mostrarError(form, 'whatsapp', errorWhatsapp(valorDe(form, 'whatsapp')));

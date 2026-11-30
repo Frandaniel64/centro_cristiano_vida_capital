@@ -17,7 +17,7 @@ const evento = (e: Partial<EventoPublico> & Pick<EventoPublico, 'slug' | 'titulo
 
 function contenido(cambios: Partial<ContenidoPublico> = {}, textos: Record<string, unknown> = {}): ContenidoPublico {
   return {
-    textos: { lema: 'Hay lugar para ti.', bajadaInicio: '', datosIglesia: '', reunion: 'Domingos 10 h', direccion: 'Av. Siempre Viva 123', barrio: 'Floresta, CABA', ...textos },
+    textos: { lema: 'Hay lugar para vos.', bajadaInicio: '', datosIglesia: '', reunion: 'Domingos 10 h', direccion: 'Av. Siempre Viva 123', barrio: 'Floresta, CABA', ...textos },
     nosotros: { portada: null, historia: null, pastores: null, galeria: [] },
     ministerios: [],
     eventos: [],
@@ -61,13 +61,15 @@ test('llms.txt arma encabezado, reunión, eventos y páginas', () => {
     SITE,
     AHORA,
   );
-  assert.ok(txt.startsWith('# Centro Cristiano Vida Capital\n\n> Hay lugar para ti.\n'));
+  assert.ok(txt.startsWith('# Centro Cristiano Vida Capital\n\n> Hay lugar para vos.\n'));
+  // SEO local: qué somos y dónde, aunque el panel guarde solo "CABA" en el barrio.
+  assert.match(txt, /^Iglesia cristiana evangélica en La Paternal, CABA \(Buenos Aires\)\.$/m);
   assert.match(txt, /^- Domingos 10 h — Av\. Siempre Viva 123, Floresta, CABA$/m);
   assert.match(txt, /^- \[Bautismos\]\(https:\/\/ccvidacapital\.org\/eventos\/bautismos\): domingo 6 de diciembre, 10 h, Templo$/m);
   assert.doesNotMatch(txt, /Ya pasó/);
   // /predicas no existe (sólo /predicas/<slug>): no se enlaza.
   assert.doesNotMatch(txt, /\]\(https:\/\/ccvidacapital\.org\/predicas\/?\)/);
-  assert.ok(txt.includes('- [Visítanos](https://ccvidacapital.org/visitanos)'));
+  assert.ok(txt.includes('- [Visitanos](https://ccvidacapital.org/visitanos)'));
 });
 
 test('llms.txt no escribe secciones sin datos', () => {
