@@ -6,8 +6,8 @@ import { fotoDiseno } from '../lib/fotos';
 
 export const CONTENIDO_EJEMPLO: ContenidoPublico = {
   textos: {
-    lema: 'Hay lugar para ti.',
-    bajadaInicio: 'Una familia en Buenos Aires que se apoya, ora unida y camina junta en la fe. Ven como estés.',
+    lema: 'Hay lugar para vos.',
+    bajadaInicio: 'Una familia en Buenos Aires que se apoya, ora unida y camina junta en la fe. Vení como estés.',
     reunion: 'Domingos 10 h',
     direccion: 'Camarones 2201',
     barrio: 'CABA',
@@ -21,17 +21,17 @@ export const CONTENIDO_EJEMPLO: ContenidoPublico = {
       { hora: '9:45', titulo: 'Café de bienvenida', texto: 'Te recibimos en la puerta.' },
       { hora: '10:00', titulo: 'Alabanza', texto: 'Cantamos juntos, sin presión.' },
       { hora: '10:30', titulo: 'Prédica', texto: 'Un mensaje para la semana.' },
-      { hora: '11:15', titulo: 'Oración', texto: 'Si quieres, oramos por ti.' },
+      { hora: '11:15', titulo: 'Oración', texto: 'Si querés, oramos por vos.' },
       { hora: '11:45', titulo: 'Charla y despedida', texto: 'Nadie se va corriendo.' },
     ],
     faqVisita: [
       { pregunta: '¿Cómo me tengo que vestir?', respuesta: 'Como estés cómodo. Vas a ver gente de jean y zapatillas, y también algunos más arreglados.' },
-      { pregunta: '¿Puedo ir solo?', respuesta: 'Claro. Avísanos con el formulario y alguien te espera en la puerta para que no entres solo.' },
-      { pregunta: '¿Qué hago con mis hijos?', respuesta: 'Pueden ir a Vida Kids durante la reunión. Los registras en la entrada y los retiras al final.' },
+      { pregunta: '¿Puedo ir solo?', respuesta: 'Claro. Avisanos con el formulario y alguien te espera en la puerta para que no entres solo.' },
+      { pregunta: '¿Qué hago con mis hijos?', respuesta: 'Pueden ir a Vida Kids durante la reunión. Los registrás en la entrada y los retirás al final.' },
       { pregunta: '¿Me van a pedir plata?', respuesta: 'No. Hay un momento de ofrenda para quienes quieran dar, pero nadie espera que lo hagas en tu primera visita.' },
     ],
     faqProTemplo: [
-      { pregunta: '¿Qué es un voucher?', respuesta: 'Es tu aporte en dólares para el proyecto Pro Templo. Eliges el monto, lo pagas y recibes un voucher con tu número.' },
+      { pregunta: '¿Qué es un voucher?', respuesta: 'Es tu aporte en dólares para el proyecto Pro Templo. Elegís el monto, lo pagás y recibís un voucher con tu número.' },
       { pregunta: '¿Cómo lo pago?', respuesta: 'En efectivo en la mesa Pro Templo los domingos después de la reunión, o por transferencia. Te mandamos los datos por email.' },
       { pregunta: '¿Puedo dar más de un voucher?', respuesta: 'Sí, cuantos quieras y cuando quieras. Cada uno suma a la pared.' },
       { pregunta: '¿Qué pasa si superamos la meta?', respuesta: 'Lo que sobre se usa para equipar el local y sostener el alquiler de los meses siguientes.' },
@@ -56,10 +56,10 @@ export const CONTENIDO_EJEMPLO: ContenidoPublico = {
       cita: 'Mateo 11:28',
     },
     nosotrosIntro:
-      'Centro Cristiano Vida Capital es una iglesia cristiana evangélica en el corazón de Buenos Aires. Creemos que la iglesia no es un edificio: eres tú.',
+      'Centro Cristiano Vida Capital es una iglesia cristiana evangélica en el corazón de Buenos Aires. Creemos que la iglesia no es un edificio: sos vos.',
     // Textos oficiales de la iglesia (documento "Nuestro modelo: Las 3E", noviembre 2026).
     mision:
-      'Acompañar a las personas a conocer a Jesús, construir relaciones significativas y transformar positivamente el mundo que las rodea.\n\nCreemos que nadie tiene que recorrer la vida en soledad. Somos una comunidad de personas que comparten la vida, se apoyan mutuamente y descubren juntas cómo la fe, el amor y el servicio pueden marcar una diferencia.\n\nAquí hay lugar para ti, para tus preguntas, tu historia y tus ganas de comenzar algo nuevo.',
+      'Acompañar a las personas a conocer a Jesús, construir relaciones significativas y transformar positivamente el mundo que las rodea.\n\nCreemos que nadie tiene que recorrer la vida en soledad. Somos una comunidad de personas que comparten la vida, se apoyan mutuamente y descubren juntas cómo la fe, el amor y el servicio pueden marcar una diferencia.\n\nAcá hay lugar para vos, para tus preguntas, tu historia y tus ganas de comenzar algo nuevo.',
     vision:
       'Ser un movimiento de personas que siguen a Jesús, transforman su entorno y acompañan a nuevas generaciones a hacer lo mismo.\n\nQueremos que lo que comienza en una persona pueda impactar a su familia, su comunidad y muchas generaciones más.',
     modeloBajada: 'Un lugar para conectar, crecer y transformar.',
@@ -121,7 +121,7 @@ export const CONTENIDO_EJEMPLO: ContenidoPublico = {
       edades: 'De 15 a 30 años',
       horario: 'Sábados 19 h',
       resumen: 'Amistad, preguntas reales y fe para la semana.',
-      descripcion: 'Nos juntamos a cantar, charlar sin vueltas sobre la vida y la fe, y comer algo rico. Si llegas sin conocer a nadie, en una hora ya tienes amigos.',
+      descripcion: 'Nos juntamos a cantar, charlar sin vueltas sobre la vida y la fe, y comer algo rico. Si llegás sin conocer a nadie, en una hora ya tenés amigos.',
       actividades: ['Encuentro semanal con música y charla', 'Salidas y campamentos durante el año', 'Grupos chicos para acompañarnos'],
       color: '#0a6cac',
       foto: fotoDiseno('jovenes', 'Jóvenes riendo al aire libre'),
@@ -145,7 +145,7 @@ export const CONTENIDO_EJEMPLO: ContenidoPublico = {
       resumen: 'Una decisión puede cambiar tu historia.',
       descripcion:
         'El bautismo es una forma de contar en público que decidiste seguir a Jesús. Antes hacemos un encuentro para responder tus preguntas y acompañarte en este paso.',
-      actividades: ['Encuentro previo de preparación', 'Puedes invitar a tu familia y amigos', 'Te acompañamos antes, durante y después'],
+      actividades: ['Encuentro previo de preparación', 'Podés invitar a tu familia y amigos', 'Te acompañamos antes, durante y después'],
       color: '#0d1f2d',
       foto: fotoDiseno('bautismo', 'Personas celebrando un bautismo en el agua'),
     },
@@ -175,7 +175,7 @@ export const CONTENIDO_EJEMPLO: ContenidoPublico = {
       lugar: 'Camarones 2201, CABA',
       resumen: 'Celebramos juntos a quienes decidieron seguir a Jesús.',
       descripcion:
-        'Durante la reunión del domingo celebramos los bautismos del año. Puedes invitar a tu familia y a tus amigos.\n\nSi te quieres bautizar, antes hacemos un encuentro de preparación para responder tus preguntas y acompañarte en este paso.',
+        'Durante la reunión del domingo celebramos los bautismos del año. Podés invitar a tu familia y a tus amigos.\n\nSi te querés bautizar, antes hacemos un encuentro de preparación para responder tus preguntas y acompañarte en este paso.',
       ministerio: 'bautismo',
       destacado: true,
       linkInscripcion: '/visitanos',
@@ -190,7 +190,7 @@ export const CONTENIDO_EJEMPLO: ContenidoPublico = {
       lugar: 'Camarones 2201, CABA',
       resumen: 'Música, charla sin vueltas y algo rico para comer. De 15 a 30 años.',
       descripcion:
-        'Nos juntamos a cantar, charlar sobre la vida y la fe, y comer algo rico. Si llegas sin conocer a nadie, en una hora ya tienes amigos.',
+        'Nos juntamos a cantar, charlar sobre la vida y la fe, y comer algo rico. Si llegás sin conocer a nadie, en una hora ya tenés amigos.',
       ministerio: 'jovenes',
       destacado: true,
       linkInscripcion: null,

@@ -3,8 +3,8 @@ import type { TextosSitio } from '@ccvida/shared';
 // Los textos de la maqueta aprobada (Propuesta 2). Son DE EJEMPLO: el panel
 // arranca con ellos para que la iglesia corrija en vez de escribir de cero.
 export const TEXTOS_INICIALES: TextosSitio = {
-  lema: 'Hay lugar para ti.',
-  bajadaInicio: 'Una familia en Buenos Aires que se apoya, ora unida y camina junta en la fe. Ven como estés.',
+  lema: 'Hay lugar para vos.',
+  bajadaInicio: 'Una familia en Buenos Aires que se apoya, ora unida y camina junta en la fe. Vení como estés.',
   reunion: 'Domingos 10 h',
   direccion: 'Camarones 2201',
   barrio: 'CABA',
@@ -23,17 +23,17 @@ export const TEXTOS_INICIALES: TextosSitio = {
     { hora: '9:45', titulo: 'Café de bienvenida', texto: 'Te recibimos en la puerta.' },
     { hora: '10:00', titulo: 'Alabanza', texto: 'Cantamos juntos, sin presión.' },
     { hora: '10:30', titulo: 'Prédica', texto: 'Un mensaje para la semana.' },
-    { hora: '11:15', titulo: 'Oración', texto: 'Si quieres, oramos por ti.' },
+    { hora: '11:15', titulo: 'Oración', texto: 'Si querés, oramos por vos.' },
     { hora: '11:45', titulo: 'Charla y despedida', texto: 'Nadie se va corriendo.' },
   ],
   faqVisita: [
     { pregunta: '¿Cómo me tengo que vestir?', respuesta: 'Como estés cómodo. Vas a ver gente de jean y zapatillas, y también algunos más arreglados.' },
-    { pregunta: '¿Puedo ir solo?', respuesta: 'Claro. Avísanos con el formulario y alguien te espera en la puerta para que no entres solo.' },
-    { pregunta: '¿Qué hago con mis hijos?', respuesta: 'Pueden ir a Vida Kids durante la reunión. Los registras en la entrada y los retiras al final.' },
+    { pregunta: '¿Puedo ir solo?', respuesta: 'Claro. Avisanos con el formulario y alguien te espera en la puerta para que no entres solo.' },
+    { pregunta: '¿Qué hago con mis hijos?', respuesta: 'Pueden ir a Vida Kids durante la reunión. Los registrás en la entrada y los retirás al final.' },
     { pregunta: '¿Me van a pedir plata?', respuesta: 'No. Hay un momento de ofrenda para quienes quieran dar, pero nadie espera que lo hagas en tu primera visita.' },
   ],
   faqProTemplo: [
-    { pregunta: '¿Qué es un voucher?', respuesta: 'Es tu aporte en dólares para el proyecto Pro Templo. Eliges el monto, lo pagas y recibes un voucher con tu número.' },
+    { pregunta: '¿Qué es un voucher?', respuesta: 'Es tu aporte en dólares para el proyecto Pro Templo. Elegís el monto, lo pagás y recibís un voucher con tu número.' },
     { pregunta: '¿Cómo lo pago?', respuesta: 'En efectivo en la mesa Pro Templo los domingos después de la reunión, o por transferencia. Te mandamos los datos por email.' },
     { pregunta: '¿Puedo dar más de un voucher?', respuesta: 'Sí, cuantos quieras y cuando quieras. Cada uno suma a la pared.' },
     { pregunta: '¿Qué pasa si superamos la meta?', respuesta: 'Lo que sobre se usa para equipar el local y sostener el alquiler de los meses siguientes.' },
@@ -53,10 +53,10 @@ export const TEXTOS_INICIALES: TextosSitio = {
   facebook: '',
   datosTransferencia: '',
   nosotrosIntro:
-    'Centro Cristiano Vida Capital es una iglesia cristiana evangélica en el corazón de Buenos Aires. Creemos que la iglesia no es un edificio: eres tú.',
+    'Centro Cristiano Vida Capital es una iglesia cristiana evangélica en el corazón de Buenos Aires. Creemos que la iglesia no es un edificio: sos vos.',
   // Textos oficiales de la iglesia (documento "Nuestro modelo: Las 3E", noviembre 2026).
   mision:
-    'Acompañar a las personas a conocer a Jesús, construir relaciones significativas y transformar positivamente el mundo que las rodea.\n\nCreemos que nadie tiene que recorrer la vida en soledad. Somos una comunidad de personas que comparten la vida, se apoyan mutuamente y descubren juntas cómo la fe, el amor y el servicio pueden marcar una diferencia.\n\nAquí hay lugar para ti, para tus preguntas, tu historia y tus ganas de comenzar algo nuevo.',
+    'Acompañar a las personas a conocer a Jesús, construir relaciones significativas y transformar positivamente el mundo que las rodea.\n\nCreemos que nadie tiene que recorrer la vida en soledad. Somos una comunidad de personas que comparten la vida, se apoyan mutuamente y descubren juntas cómo la fe, el amor y el servicio pueden marcar una diferencia.\n\nAcá hay lugar para vos, para tus preguntas, tu historia y tus ganas de comenzar algo nuevo.',
   vision:
     'Ser un movimiento de personas que siguen a Jesús, transforman su entorno y acompañan a nuevas generaciones a hacer lo mismo.\n\nQueremos que lo que comienza en una persona pueda impactar a su familia, su comunidad y muchas generaciones más.',
   modeloBajada: 'Un lugar para conectar, crecer y transformar.',
