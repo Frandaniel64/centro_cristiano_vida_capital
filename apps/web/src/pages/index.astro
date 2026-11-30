@@ -11,45 +11,70 @@ import { fotos, primeraVez } from '../data/estaticos';
 import { colorTexto, contenido, estadoProTemplo } from '../lib/contenido';
 import { proximosEventos } from '../lib/eventos';
 import { fechaLarga, usd } from '../lib/formato';
+import { imagenCompartir } from '../lib/fotos';
+import { sinAportes } from '../lib/pared';
+import { BARRIO, CIUDAD, QUE_SOMOS } from '../lib/ubicacion';
 
 export const prerender = false;
 
 const { textos, ministerios, eventos, predicas, campana } = await contenido(Astro.locals);
 const pt = await estadoProTemplo(campana.metaUsd);
+// Sin aportes no se muestra "USD 0 · 0%": se muestra la meta (ContadorEnVivo lo cambia en vivo).
+const vacio = sinAportes(pt.recaudadoUsd);
 const ultimaPredica = predicas.find((p) => p.destacada) ?? predicas[0];
 const destacados = proximosEventos(eventos.filter((e) => e.destacado)).slice(0, 3);
 const flecha = 'M5 12h14M13 6l6 6-6 6';
 // "¿Primera vez?" muestra la agenda del domingo que se edita en el panel.
 const agenda = textos.agendaDomingo;
-// El lema se muestra con la última palabra en verde: "Hay lugar para ti."
+// El lema se muestra con la última palabra en verde: "Hay lugar para vos."
 const palabras = textos.lema.trim().split(' ');
 const lemaFinal = palabras.pop() ?? '';
 const NOMBRE = 'Centro Cristiano Vida Capital';
 
+const sitio = Astro.site?.href;
+const direccionPostal = {
+  '@type': 'PostalAddress',
+  streetAddress: textos.direccion,
+  addressLocality: CIUDAD,
+  addressRegion: 'CABA',
+  addressCountry: 'AR',
+};
+// El mapa cargado en el panel si es un link; si no, la búsqueda de la dirección.
+const mapa = /^https?:\/\//i.test(textos.mapaUrl)
+  ? textos.mapaUrl
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${textos.direccion}, ${BARRIO}, CABA`)}`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Church',
-  name: NOMBRE,
-  url: Astro.site?.href,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: textos.direccion,
-    addressLocality: 'Ciudad Autónoma de Buenos Aires',
-    addressCountry: 'AR',
-  },
-  sameAs: [textos.instagram, textos.youtube, textos.facebook].filter(Boolean),
-  event: {
-    '@type': 'Event',
-    name: 'Reunión del domingo',
-    eventSchedule: { '@type': 'Schedule', byDay: 'https://schema.org/Sunday', startTime: '10:00', scheduleTimezone: 'America/Argentina/Buenos_Aires' },
-    location: { '@type': 'Place', name: NOMBRE, address: `${textos.direccion}, ${textos.barrio}` },
-  },
+  '@graph': [
+    {
+      '@type': 'Church',
+      '@id': `${sitio}#iglesia`,
+      name: NOMBRE,
+      alternateName: 'CCVida Capital',
+      description: `${QUE_SOMOS}. ${textos.bajadaInicio}`.trim(),
+      url: sitio,
+      logo: new URL('/logo.svg', Astro.site).href,
+      image: new URL(imagenCompartir(fotos.alabanza)!, Astro.site).href,
+      address: direccionPostal,
+      containedInPlace: { '@type': 'Place', name: `${BARRIO}, Buenos Aires` },
+      hasMap: mapa,
+      sameAs: [textos.instagram, textos.youtube, textos.facebook].filter(Boolean),
+      event: {
+        '@type': 'Event',
+        name: 'Reunión del domingo',
+        inLanguage: 'es-AR',
+        eventSchedule: { '@type': 'Schedule', byDay: 'https://schema.org/Sunday', startTime: '10:00', scheduleTimezone: 'America/Argentina/Buenos_Aires' },
+        location: { '@type': 'Place', name: NOMBRE, address: direccionPostal },
+      },
+    },
+    { '@type': 'WebSite', '@id': `${sitio}#sitio`, url: sitio, name: NOMBRE, inLanguage: 'es-AR', publisher: { '@id': `${sitio}#iglesia` } },
+  ],
 };
 ---
 
 <Base
   titulo="Inicio"
-  descripcion={`Iglesia cristiana en Buenos Aires. ${textos.reunion} en ${textos.direccion}, ${textos.barrio}. Ven como estés.`}
+  descripcion={`${QUE_SOMOS}. ${textos.reunion} en ${textos.direccion}. Vení como estés.`}
   jsonLd={jsonLd}
 >
   <section class="wrap pt-14">
@@ -63,11 +88,12 @@ const jsonLd = {
       <div class="dato"><p class="muted m-0 text-[13px]">Dónde</p><p class="mt-0.5 mb-0 text-xl font-bold">{textos.direccion}, {textos.barrio}</p></div>
       <a href="/pro-templo" class="dato">
         <span class="muted block text-[13px]">Pro Templo</span>
-        <span class="mt-0.5 block text-xl font-bold"><span class="text-azul-vida"><span data-pt="porcentaje">{pt.porcentaje}</span>%</span> de la meta</span>
+        <span class="mt-0.5 block text-xl font-bold" data-pt-con-aportes hidden={vacio}><span class="text-azul-vida"><span data-pt="porcentaje">{pt.porcentaje}</span>%</span> de la meta</span>
+        <span class="mt-0.5 block text-xl font-bold" data-pt-sin-aportes hidden={!vacio}>Meta <span class="text-azul-vida">USD <span data-pt="meta">{usd(pt.metaUsd)}</span></span></span>
       </a>
       <div class="acciones flex flex-[1_1_300px] flex-wrap items-center justify-end gap-2.5 py-4 pl-6">
         <a href="/visitanos" class="btn b-verde min-h-14">
-          Planea tu visita
+          Planeá tu visita
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d1f2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={flecha}></path></svg>
         </a>
         <a href="/en-vivo" class="btn b-borde min-h-14"><span class="size-2 rounded-full bg-[#e5484d]"></span>En vivo</a>
@@ -130,7 +156,7 @@ const jsonLd = {
           ¿Qué hace que un lugar sea un hogar? <span class="text-azul-noche">Las personas que viven en él.</span>
         </h2>
         <p class="lead max-w-[520px]">Con la iglesia pasa exactamente lo mismo. El templo es solo el punto de encuentro: la iglesia somos nosotros.</p>
-        <a href="/nosotros" class="btn b-negro self-start">Conoce nuestra historia</a>
+        <a href="/nosotros" class="btn b-negro self-start">Conocé nuestra historia</a>
       </div>
       <div class="h-[440px] min-w-0 flex-[1_1_360px] overflow-hidden rounded-[999px_999px_24px_24px]">
         <Foto foto={fotos.abuelaNieta} sizes="(max-width: 860px) 100vw, 40vw" />
@@ -147,15 +173,22 @@ const jsonLd = {
     </div>
     <div class="flex flex-wrap gap-3">
       <div class="flex min-w-0 flex-[3_1_560px] flex-col gap-6 rounded-[28px] border border-linea bg-panel p-[clamp(24px,4vw,44px)]">
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-4" data-pt-con-aportes hidden={vacio}>
           <p class="d text-[clamp(56px,7.5vw,112px)] leading-[.88] tracking-[-.05em] text-azul-vida tabular-nums">USD <span data-pt="recaudado">{usd(pt.recaudadoUsd)}</span></p>
           <p class="muted m-0 inline-flex items-center gap-2 text-sm font-bold"><span class="pulso size-2.5 rounded-full bg-verde-hoja"></span>En tiempo real</p>
         </div>
+        <div class="flex flex-col gap-2" data-pt-sin-aportes hidden={!vacio}>
+          <p class="muted m-0 text-sm font-bold">Nuestra meta</p>
+          <p class="d text-[clamp(56px,7.5vw,112px)] leading-[.88] tracking-[-.05em] text-azul-vida tabular-nums">USD <span data-pt="meta">{usd(pt.metaUsd)}</span></p>
+        </div>
         <Pared estado={pt} />
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p class="muted m-0 text-[15px]">
+          <p class="muted m-0 text-[15px]" data-pt-con-aportes hidden={vacio}>
             de USD <span data-pt="meta">{usd(pt.metaUsd)}</span> · <span data-pt="ladrillos">{pt.ladrillos}</span> de 100 ladrillos ·
             <strong class="text-texto"><span data-pt="porcentaje">{pt.porcentaje}</span>%</strong>
+          </p>
+          <p class="muted m-0 max-w-[420px] text-[15px]" data-pt-sin-aportes hidden={!vacio}>
+            Cada USD <span data-pt="valor-ladrillo">{usd(pt.metaUsd / 100)}</span> levanta un ladrillo. Sumá el tuyo y ayudanos a poner el primero.
           </p>
           <a href="/pro-templo#voucher" class="btn b-azul">Quiero mi voucher</a>
         </div>
@@ -248,7 +281,7 @@ const jsonLd = {
       <h2 class="d h2 flex-[1_1_560px]">Te esperamos este domingo.</h2>
       <div class="flex flex-col items-start gap-3.5">
         <p class="m-0 text-lg font-bold">{textos.reunion} · {textos.direccion}, {textos.barrio}</p>
-        <a href="/visitanos" class="btn b-negro min-h-14">Planea tu visita</a>
+        <a href="/visitanos" class="btn b-negro min-h-14">Planeá tu visita</a>
       </div>
     </div>
   </section>

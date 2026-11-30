@@ -24,6 +24,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: e.titulo,
+  inLanguage: 'es-AR',
   description: e.resumen ?? undefined,
   startDate: new Date(inicio).toISOString(),
   endDate: new Date(fin).toISOString(),

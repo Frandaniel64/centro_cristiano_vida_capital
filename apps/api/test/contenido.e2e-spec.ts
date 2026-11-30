@@ -207,7 +207,7 @@ describe('Contenido (e2e)', () => {
     // Sin nada guardado arrancan los textos iniciales (la base se restaura en afterAll).
     await prisma.configuracion.update({ where: { id: 1 }, data: { textos: {} } });
     const textos = (await editor.get('/api/admin/textos')).body;
-    expect(textos.lema).toBe('Hay lugar para ti.');
+    expect(textos.lema).toBe('Hay lugar para vos.');
     expect(textos.modelo.map((m: { titulo: string }) => m.titulo)).toEqual(['Encuentro', 'Entrega', 'Extensión']);
     // Lo guardado gana, y los campos que ya no existen se descartan.
     await prisma.configuracion.update({ where: { id: 1 }, data: { textos: { lema: 'Guardado', pilares: [], creemos: [] } } });

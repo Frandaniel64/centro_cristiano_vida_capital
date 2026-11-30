@@ -5,6 +5,7 @@ import FormVisita from '../components/FormVisita.astro';
 import Base from '../layouts/Base.astro';
 import { fotos } from '../data/estaticos';
 import { contenido } from '../lib/contenido';
+import { BARRIO } from '../lib/ubicacion';
 
 export const prerender = false;
 
@@ -14,11 +15,11 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
 const intereses = [...ministerios.map((m) => m.nombre), 'Pro Templo'];
 ---
 
-<Base titulo="Planea tu visita" descripcion={`Todo lo que necesitas saber para tu primer domingo en CCVida: horarios, cómo llegar a ${textos.direccion} y qué esperar.`} imagen={fotos.comidaFamilias}>
+<Base titulo="Planeá tu visita" descripcion={`Todo lo que necesitás saber para tu primer domingo en CCVida Capital, iglesia cristiana evangélica en ${BARRIO}, CABA: horarios, cómo llegar a ${textos.direccion} y qué esperar.`} imagen={fotos.comidaFamilias}>
   <section class="wrap flex flex-col gap-8 pt-14">
-    <h1 class="d h1">Planea tu <span class="text-verde-oscuro">visita</span></h1>
+    <h1 class="d h1">Planeá tu <span class="text-verde-oscuro">visita</span></h1>
     <p class="lead muted max-w-[560px] border-t border-linea pt-6">
-      Si es tu primera vez, te contamos todo para que llegues tranquilo. Y si quieres, avísanos y te esperamos en la puerta.
+      Si es tu primera vez, te contamos todo para que llegues tranquilo. Y si querés, avisanos y te esperamos en la puerta.
     </p>
     <div class="h-[clamp(260px,36vw,520px)] overflow-hidden rounded-3xl">
       <Foto foto={fotos.comidaFamilias} sizes="(max-width: 1408px) 100vw, 1360px" prioridad />

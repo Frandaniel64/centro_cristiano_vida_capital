@@ -27,7 +27,7 @@ export function marco(contenido: string, d: { sitioUrl: string; pie: string }) {
 </td></tr>
 ${contenido}
 <tr><td align="center" style="padding:8px 28px 24px;font-size:12px;line-height:1.5;color:${COLOR.gris}">${d.pie}</td></tr>
-<tr><td align="center" bgcolor="${COLOR.azul}" style="background:${COLOR.azul};padding:14px;font-size:15px;font-weight:700;color:${COLOR.texto}">Hay lugar para ti.</td></tr>
+<tr><td align="center" bgcolor="${COLOR.azul}" style="background:${COLOR.azul};padding:14px;font-size:15px;font-weight:700;color:${COLOR.texto}">Hay lugar para vos.</td></tr>
 </table>
 </td></tr></table>
 </body></html>`;

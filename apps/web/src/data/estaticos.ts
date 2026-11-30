@@ -24,8 +24,8 @@ export const fotos = {
 };
 
 export const primeraVez = [
-  { titulo: 'Vida Kids', texto: 'Mientras tú estás en la reunión, los chicos aprenden y juegan.' },
-  { titulo: 'Ven como estés', texto: 'No hay código de vestimenta. Alguien te va a recibir en la puerta con un café.' },
+  { titulo: 'Vida Kids', texto: 'Mientras vos estás en la reunión, los chicos aprenden y juegan.' },
+  { titulo: 'Vení como estés', texto: 'No hay código de vestimenta. Alguien te va a recibir en la puerta con un café.' },
 ];
 
 export const proTemploDestinos = [
@@ -35,9 +35,9 @@ export const proTemploDestinos = [
 ];
 
 export const proTemploPasos = [
-  { n: '1', titulo: 'Elige tu monto', texto: 'Desde USD 1. No hay mínimo ni máximo.', bg: '#0a6cac', fg: '#ffffff' },
-  { n: '2', titulo: 'Recibe tu voucher', texto: 'Lo pagas el domingo o por transferencia y te damos tu voucher numerado.', bg: '#a0d062', fg: '#0d1f2d' },
-  { n: '3', titulo: 'Mira cómo sube la pared', texto: 'Cada USD 100 levanta un ladrillo. Lo ves aquí en tiempo real.', bg: '#b1d9e1', fg: '#0d1f2d' },
+  { n: '1', titulo: 'Elegí tu monto', texto: 'Desde USD 1. No hay mínimo ni máximo.', bg: '#0a6cac', fg: '#ffffff' },
+  { n: '2', titulo: 'Recibí tu voucher', texto: 'Lo pagás el domingo o por transferencia y te damos tu voucher numerado.', bg: '#a0d062', fg: '#0d1f2d' },
+  { n: '3', titulo: 'Mirá cómo sube la pared', texto: 'Cada USD 100 levanta un ladrillo. Lo ves acá en tiempo real.', bg: '#b1d9e1', fg: '#0d1f2d' },
 ];
 
 // Valores de ejemplo del contador para el modo muestra.
@@ -64,4 +64,4 @@ export const nav = [
   { href: '/en-vivo', label: 'En vivo' },
 ];
 
-export const navCompleta = [...nav, { href: '/visitanos', label: 'Visítanos' }];
+export const navCompleta = [...nav, { href: '/visitanos', label: 'Visitanos' }];

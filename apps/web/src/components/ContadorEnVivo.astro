@@ -1,13 +1,14 @@
 ---
 // Actualiza los datos de Pro Templo de la página consultando la API cada 15 s.
 // Cada dato que cambia se marca con data-pt="<campo>" en cualquier parte de la página.
+// Lo que solo se ve sin aportes lleva data-pt-sin-aportes; el contador, data-pt-con-aportes.
 ---
 
 <script>
   import type { EstadoProTemplo } from '@ccvida/shared';
   import { API_URL, DEMO } from '../lib/api';
   import { usd } from '../lib/formato';
-  import { colorAporte, descripcionPared, fondosLadrillos } from '../lib/pared';
+  import { colorAporte, descripcionPared, fondosLadrillos, sinAportes } from '../lib/pared';
 
   const INTERVALO_MS = 15_000;
   let ladrillosPrevios: number | null = null;
@@ -54,6 +55,11 @@
       });
     });
     ladrillosPrevios = e.ladrillos;
+
+    // Sin aportes se ve la meta y la invitación; con el primero, el contador.
+    const vacio = sinAportes(e.recaudadoUsd);
+    document.querySelectorAll<HTMLElement>('[data-pt-sin-aportes]').forEach((el) => (el.hidden = !vacio));
+    document.querySelectorAll<HTMLElement>('[data-pt-con-aportes]').forEach((el) => (el.hidden = vacio));
 
     campos('ultimos-bloque').forEach((el) => (el.hidden = e.ultimosVouchers.length === 0));
     campos('ultimos').forEach((lista) => lista.replaceChildren(...e.ultimosVouchers.map(filaVoucher)));

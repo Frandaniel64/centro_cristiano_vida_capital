@@ -27,7 +27,7 @@ const pill =
   'inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-borde-control bg-transparent px-[18px] text-sm font-bold text-texto aria-pressed:border-texto aria-pressed:bg-texto aria-pressed:text-white';
 ---
 
-<Base titulo="En vivo y prédicas" descripcion="Mira la reunión en vivo cada domingo a las 11 h y el archivo de prédicas por serie." imagen={fotos.transmision}>
+<Base titulo="En vivo y prédicas" descripcion="Mirá en vivo la reunión de cada domingo a las 11 h de CCVida Capital, iglesia cristiana evangélica en La Paternal, CABA, y el archivo de prédicas por serie." imagen={fotos.transmision}>
   <section class="wrap flex flex-col gap-8 pt-14 pb-24">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div class="flex flex-[1_1_560px] flex-col gap-4">
@@ -60,7 +60,7 @@ const pill =
       </p>
     </div>
 
-    <ul aria-label="Síguenos en redes" class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3 p-0">
+    <ul aria-label="Seguinos en redes" class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3 p-0">
       {
         redes.filter((r) => r.url).map((r) => (
           <li>
@@ -97,7 +97,7 @@ const pill =
       <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] gap-x-5 gap-y-8" data-lista-predicas>
         {predicas.map((p) => <TarjetaPredica predica={p} />)}
       </div>
-      {predicas.length === 0 && <p class="lead muted m-0">Pronto vas a encontrar aquí las prédicas de cada domingo.</p>}
+      {predicas.length === 0 && <p class="lead muted m-0">Pronto vas a encontrar acá las prédicas de cada domingo.</p>}
     </div>
   </section>
 </Base>

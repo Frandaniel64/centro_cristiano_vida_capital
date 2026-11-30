@@ -18,5 +18,10 @@ export function fondosLadrillos(recaudadoUsd: number, metaUsd: number): string[]
 
 export const colorAporte = (montoUsd: number | null) => COLORES[(montoUsd ?? 0) % 4];
 
+/** Sin nada recaudado no se muestra el contador en cero: se muestra la meta y la invitación a sumarse. */
+export const sinAportes = (recaudadoUsd: number) => recaudadoUsd <= 0;
+
 export const descripcionPared = (ladrillos: number, recaudado: string, meta: string, porcentaje: number) =>
-  `${ladrillos} de 100 ladrillos levantados: USD ${recaudado} de USD ${meta}, ${porcentaje} por ciento de la meta.`;
+  ladrillos === 0 && recaudado === '0'
+    ? `Pared de 100 ladrillos todavía sin levantar. La meta es USD ${meta}.`
+    : `${ladrillos} de 100 ladrillos levantados: USD ${recaudado} de USD ${meta}, ${porcentaje} por ciento de la meta.`;
